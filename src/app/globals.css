@@ -1,26 +1,69 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    font-family: 'Poppins', sans-serif;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    @apply bg-white text-gray-900 antialiased;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn-gradient {
+    @apply inline-flex items-center justify-center px-6 py-3 text-white font-semibold rounded-lg
+           bg-gradient-primary hover:opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl;
+  }
+
+  .btn-gradient-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 text-white font-semibold rounded-lg
+           bg-gradient-secondary hover:opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-3 font-semibold rounded-lg
+           border-2 border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white
+           transition-all duration-300;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-primary bg-clip-text text-transparent;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500
+           focus:border-transparent outline-none transition-all duration-200;
+  }
+
+  .nav-link {
+    @apply text-gray-600 hover:text-primary-500 font-medium transition-colors duration-200;
+  }
+
+  .nav-link-active {
+    @apply text-primary-500 font-semibold;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-primary-50
+           hover:text-primary-500 transition-all duration-200;
+  }
+
+  .sidebar-link-active {
+    @apply bg-gradient-primary text-white hover:bg-gradient-primary hover:text-white;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
 }
